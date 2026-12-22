@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7F5EF">
+<title>科研闭环 · Jivon Lab</title>
+<style>
+:root{
+  --paper:#F7F5EF; --ink:#191B1E; --ink-2:#454A51; --muted:#84898F;
+  --line:#E4DFD3; --line-2:#CCC6B8;
+  --accent:#0E5A50; --accent-bg:#E4EEEA;
+  --serif:"Iowan Old Style","Palatino Linotype","Songti SC","Noto Serif SC",Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:ui-monospace,"SF Mono","Cascadia Code",Consolas,"JetBrains Mono",Menlo,monospace;
+  --card:#FFFFFF; --card2:#F1EFE8;
+}
+@media (prefers-color-scheme:dark){
+:root{--paper:#0B0D0E;--ink:#EAEAE6;--ink-2:#B4B8BC;--muted:#7E848B;--line:#22272B;--line-2:#383E44;
+  --accent:#6FC7B9;--accent-bg:rgba(111,199,185,.12);--card:#14171B;--card2:#1B1F24;}
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);background-image:radial-gradient(760px 380px at 18% -8%,rgba(14,90,80,.06),transparent 62%);
+  color:var(--ink);font-family:var(--sans);font-size:14px;padding:0 16px 56px}
+main{max-width:920px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:10px;padding:14px 0 12px;
+  background:linear-gradient(180deg,var(--paper) 72%,transparent);max-width:920px;margin:0 auto}
+.brand{font-family:var(--serif);font-size:14.5px}
+.brand b{color:var(--accent)}
+.back{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-left:auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card h2{font-family:var(--serif);font-weight:400;font-size:17px;margin-bottom:6px}
+.hd{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px}
+.sub{font-family:var(--mono);font-size:11px;color:var(--muted)}
+p.desc{font-size:13px;color:var(--ink-2);line-height:1.75}
+.pipe{display:grid;grid-template-columns:repeat(6,1fr);gap:0}
+.step{position:relative;padding:14px 10px 4px;border-top:2px solid var(--line)}
+.step::before{content:"";position:absolute;top:-5px;left:0;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.step .n{font-family:var(--mono);font-size:10.5px;color:var(--accent);letter-spacing:.14em}
+.step .t{font-family:var(--serif);font-size:15px;margin-top:6px}
+.step .e{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.5}
+.topics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.topic{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--card2)}
+.topic .tag{font-family:var(--mono);font-size:10px;color:var(--accent);letter-spacing:.16em;margin-bottom:8px}
+.topic h3{font-family:var(--serif);font-weight:400;font-size:15.5px;margin-bottom:6px}
+.topic p{font-size:12px;color:var(--ink-2);line-height:1.6}
+.daily{display:flex;flex-direction:column;gap:8px}
+.row{display:flex;align-items:baseline;gap:10px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card2)}
+.row .t{font-family:var(--mono);font-size:11px;color:var(--accent);flex:0 0 64px}
+.row .d{font-size:12.5px;color:var(--ink-2)}
+footer{max-width:920px;margin:18px auto 0;border-top:1px solid var(--line);padding-top:16px;display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);font-family:var(--mono)}
+@media (max-width:760px){.pipe{grid-template-columns:repeat(3,1fr);gap:12px}.topics{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand">JIVON<b>LAB</b> · 科研闭环</div>
+  <a class="back" href="index.html">← 返回首页</a>
+</div>
+<main>
+
+  <div class="card">
+    <div class="hd"><h2>六段闭环</h2><span class="sub">RESEARCH PIPELINE · 学术线的上游段</span></div>
+    <p class="desc" style="margin-bottom:14px">从实验到结项蒸馏，六段闭环是学术线（投稿面板）的直接上游：每段产出落盘、每段有闸门。</p>
+    <div class="pipe">
+      <div class="step"><div class="n">01</div><div class="t">实验</div><div class="e">公共数据库 + 计算实验，全自动化取数</div></div>
+      <div class="step"><div class="n">02</div><div class="t">数据制图</div><div class="e">CNS 主图画廊对标 + 画前五源，图件 PNG/PDF 交付</div></div>
+      <div class="step"><div class="n">03</div><div class="t">结果</div><div class="e">结果段落 + 统计断言机检</div></div>
+      <div class="step"><div class="n">04</div><div class="t">稿件</div><div class="e">写作双闸 G41 + 引用格式十断言</div></div>
+      <div class="step"><div class="n">05</div><div class="t">投稿</div><div class="e">→ 投稿面板六步链路（SUB-205 终键）</div></div>
+      <div class="step"><div class="n">06</div><div class="t">结项蒸馏</div><div class="e">经验沉淀为 L2 方法卡，反哺下个课题</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="hd"><h2>在研课题</h2><span class="sub">ACTIVE PROJECTS</span></div>
+    <div class="topics">
+      <div class="topic"><div class="tag">AI-MED</div><h3>AI 辅助医学</h3><p>顶刊监控驱动选题，公共数据库全自动取数与复现，医学影像与组学方向的 AI 应用方法链。</p></div>
+      <div class="topic"><div class="tag">VCELL</div><h3>虚拟细胞方法链</h3><p>细胞尺度基础模型的方法学跟踪与可复现实验设计，覆盖数据、训练与评测全链。</p></div>
+      <div class="topic"><div class="tag">NCD-TSFM</div><h3>NCD 时序基础模型</h3><p>非传染性疾病时序数据的基础模型课题：多病种时序建模、风险预测与外部验证。</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="hd"><h2>日更自动化</h2><span class="sub">DAILY LOOPS</span></div>
+    <div class="daily">
+      <div class="row"><span class="t">05:20</span><span class="d">顶刊雷达 — 新刊目自动扫描入库，候选选题进入队列。</span></div>
+      <div class="row"><span class="t">05:40</span><span class="d">拒稿分诊 — 拒稿信自动分诊改投航线，匹配期刊条款卡。</span></div>
+      <div class="row"><span class="t">每 3 分钟</span><span class="d">Magpie 供应哨兵 — 模型池可用性探活（分层：只探上游）。</span></div>
+      <div class="row"><span class="t">23:30</span><span class="d">知识快照 — 学习卡与制度变更每日 Git 快照，异地镜像。</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="hd"><h2>知识库（弹药库）</h2><span class="sub">KNOWLEDGE · 本机资产</span></div>
+    <p class="desc">学习卡与结论沉淀在本地 Obsidian Vault，检索本地优先；为科研与投稿供给方法与先例，不对外设面板。文献消化走四步：溯源 → 三层解析 → L2 卡 → 检索验证。</p>
+  </div>
+
+</main>
+<footer><span>jivonlab.com · research</span><span>闭环 = 修 → 落实 → 验证</span></footer>
+</body>
+</html>

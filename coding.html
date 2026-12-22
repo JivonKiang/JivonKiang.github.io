@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7F5EF">
+<title>Coding Plan · Jivon Lab</title>
+<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<style>
+:root{
+  --paper:#F7F5EF; --ink:#191B1E; --ink-2:#454A51; --muted:#84898F;
+  --line:#E4DFD3; --line-2:#CCC6B8;
+  --accent:#0E5A50; --accent-bg:#E4EEEA;
+  --serif:"Iowan Old Style","Palatino Linotype","Songti SC","Noto Serif SC",Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:ui-monospace,"SF Mono","Cascadia Code",Consolas,"JetBrains Mono",Menlo,monospace;
+  --card:#FFFFFF; --card2:#F1EFE8; --track:#E9E5DA;
+  --green:#15803d; --amber:#B45309; --red:#B91C1C;
+}
+html[data-theme="dark"]{
+  --paper:#0B0D0E; --ink:#EAEAE6; --ink-2:#B4B8BC; --muted:#7E848B;
+  --line:#22272B; --line-2:#383E44;
+  --accent:#6FC7B9; --accent-bg:rgba(111,199,185,.12);
+  --card:#14171B; --card2:#1B1F24; --track:#1D2126;
+  --green:#4ade80; --amber:#f2b544; --red:#ff8a8a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);background-image:radial-gradient(760px 380px at 18% -8%,rgba(14,90,80,.06),transparent 62%);
+  color:var(--ink);font-family:var(--sans);font-size:14px;padding:0 16px 56px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+main{max-width:920px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+
+.topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:10px;
+  padding:14px 0 12px;background:linear-gradient(180deg,var(--paper) 72%,transparent);max-width:920px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:9px;font-family:var(--serif);font-size:14.5px;letter-spacing:.2px}
+.back{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.back:hover{color:var(--accent)}
+.dot-live{flex:0 0 7px;width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(14,90,80,.15)}
+html[data-theme="dark"] .dot-live{box-shadow:0 0 0 4px rgba(111,199,185,.15)}
+.spacer{flex:1}
+#upd{font-size:11.5px;color:var(--muted);font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+#upd.stale{color:var(--red)}
+
+/* 光球 logo（同 magpie 语言：呼吸核 + 旋转环） */
+.mp-logo{display:inline-flex;align-items:center;line-height:0;color:var(--accent)}
+.mp-logo svg{width:22px;height:22px;overflow:visible;color:var(--accent)}
+.mp-logo .orb-core{animation:orb-breathe 3.2s ease-in-out infinite}
+.mp-logo .orb-ring{transform-box:fill-box;transform-origin:center;animation:orb-spin 14s linear infinite}
+@keyframes orb-breathe{0%,100%{opacity:.92}50%{opacity:1}}
+@keyframes orb-spin{to{transform:rotate(360deg)}}
+
+/* 分发链路 · 光球飞线 */
+.rtwrap{position:relative;height:230px;margin-top:2px}
+#rtSvg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.rt-wire{fill:none;stroke:var(--line-2);stroke-width:1.6;stroke-linecap:round}
+.rt-wire.live{stroke:var(--accent);stroke-dasharray:7 6;animation:rt-dash .55s linear infinite}
+@keyframes rt-dash{to{stroke-dashoffset:-13}}
+.rtnode{position:absolute;display:flex;background:var(--card);border:1px solid var(--line);border-radius:11px;
+  padding:8px 12px;box-shadow:0 1px 3px rgba(0,0,0,.04);transition:border-color .25s}
+.rtnode b{font-size:12.5px;display:block;line-height:1.35;white-space:nowrap}
+.rtnode .st{display:block;font-size:10.5px;color:var(--muted);font-family:var(--mono);line-height:1.4;white-space:nowrap}
+.rtnode .tag{flex:0 0 auto;font-size:9.5px;padding:1.5px 6px;border-radius:999px;background:var(--accent-bg);color:var(--accent);font-weight:600}
+.rtnode.act{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-bg)}
+.rtnode.bad{border-color:var(--red);box-shadow:0 0 0 3px rgba(185,28,28,.12)}
+.rt-agent{left:0;top:50%;transform:translateY(-50%);flex-direction:column;align-items:flex-start;gap:2px;padding:10px 13px}
+.rt-hubwrap{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:5px;z-index:2}
+.rt-huborb{width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 32% 30%,var(--card2),var(--card));
+  border:1px solid var(--line-2);color:var(--accent);display:flex;align-items:center;justify-content:center;
+  box-shadow:0 1px 4px rgba(0,0,0,.06),inset 0 0 8px var(--accent-bg)}
+.rt-huborb svg{width:36px;height:36px;overflow:visible}
+.rt-hublbl{font-size:10.5px;color:var(--muted);font-family:var(--mono)}
+.rt-prov{right:0;top:50%;transform:translateY(-50%);flex-direction:column;align-items:stretch;gap:4px;min-width:190px;max-width:250px}
+.rt-pkt{fill:var(--accent);stroke:var(--card);stroke-width:1.4}
+.rt-pkt.back{fill:var(--green)}
+@media (prefers-reduced-motion: reduce){.rt-wire.live{animation:none;stroke-dasharray:none}.mp-logo .orb-ring,.mp-logo .orb-core{animation:none}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card h2{font-family:var(--serif);font-weight:400;font-size:16px;margin-bottom:4px}
+.card .hd{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px}
+.card .hd .sub{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.errnote{font-family:var(--mono);font-size:12px;color:var(--amber)}
+
+/* mini 瓦片 + 进度条（同 magpie 语言） */
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.twin .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tile{padding:10px 12px 11px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.tile .nm{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .vl{font-family:var(--mono);font-size:18px;font-weight:700;margin-top:3px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .ft{height:14px;display:flex;align-items:center;margin-top:4px}
+.bar{flex:1;height:3px;border-radius:2px;background:var(--track);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:2px}
+.tile .sb{font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v3{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.v3row{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted)}
+.v3row span:first-child{flex:0 0 62px}
+.v3row b{flex:0 0 52px;text-align:right;font-family:var(--mono);font-weight:600;font-size:11px;color:var(--ink)}
+.v3bar{flex:1;height:5px;border-radius:3px;background:var(--track);overflow:hidden}
+.v3bar i{display:block;height:100%;border-radius:3px}
+.pill{display:inline-block;font-size:9.5px;padding:1.5px 7px;border-radius:999px;background:var(--accent-bg);color:var(--accent);font-weight:600;vertical-align:middle}
+footer{max-width:920px;margin:18px auto 0;border-top:1px solid var(--line);padding-top:16px;display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);font-family:var(--mono)}
+@media (max-width:640px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.rt-prov{display:none}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><span class="mp-logo" id="logo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+      <circle class="orb-core" cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/>
+      <circle class="orb-ring" cx="12" cy="12" r="9" stroke-dasharray="3.5 3"/>
+      <circle cx="12" cy="12" r="11.4" opacity=".28"/>
+    </svg></span>
+    <span>Coding Plan · 额度总览</span></div>
+  <div class="spacer"></div>
+  <span class="dot-live" id="live" style="background:var(--muted);box-shadow:none"></span>
+  <span id="upd">加载中…</span>
+  <a class="back" href="index.html">← 返回首页</a>
+</div>
+
+<main>
+
+  <div class="card">
+    <div class="hd"><h2>分发链路</h2><span class="sub">ROUTING · 光球飞线</span></div>
+    <div class="rtwrap">
+      <svg id="rtSvg"></svg>
+      <div class="rtnode rt-agent" id="rtAgent"><b>Agent 会话</b><span class="st" id="rtAgentSt">Magpie 池供给</span></div>
+      <div class="rt-hubwrap"><div class="rt-huborb">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <circle class="orb-core" cx="12" cy="12" r="5" fill="currentColor" stroke="none"/>
+          <circle class="orb-ring" cx="12" cy="12" r="9.4" stroke-dasharray="3.5 3"/>
+        </svg></div><div class="rt-hublbl">MAGPIE HUB</div></div>
+      <div class="rtnode rt-prov" id="rtProv">
+        <div class="hd" style="margin-bottom:0;display:flex;gap:6px;align-items:center"><b style="font-size:11.5px">上游供给</b><span class="tag" id="provTag">—</span></div>
+        <span class="st" id="provVolc">火山 · —</span>
+        <span class="st" id="provDs">DeepSeek · —</span>
+        <span class="st" id="provMh">Magpie 池 · —</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" id="volcCard">
+    <div class="hd"><h2>火山 · Coding Plan <span class="pill" id="volcTier">—</span></h2><span class="sub" id="volcSub">—</span></div>
+    <div class="v3" id="volcBars"></div>
+    <div class="sb" style="margin-top:8px;font-size:10.5px;color:var(--muted)" id="volcExp"></div>
+  </div>
+
+  <div class="card twin">
+    <div class="hd"><h2>账号矩阵</h2><span class="sub">ACCOUNTS · 三账号独立窗口</span></div>
+    <div class="tiles" id="accTiles"></div>
+  </div>
+
+  <div class="card twin">
+    <div class="hd"><h2>池与余额</h2><span class="sub">POOLS &amp; BALANCE</span></div>
+    <div class="tiles" id="poolTiles"></div>
+  </div>
+
+  <div class="card">
+    <div class="hd"><h2>近 30 日用量轨迹</h2><span class="sub">DAILY · 火山月窗 / XF 成本</span></div>
+    <svg id="spark" viewBox="0 0 880 120" style="width:100%;height:auto"></svg>
+    <div style="display:flex;gap:16px;margin-top:6px;font-family:var(--mono);font-size:10.5px;color:var(--muted)">
+      <span><i style="display:inline-block;width:10px;height:3px;background:var(--accent);border-radius:2px;vertical-align:middle"></i> 火山月窗 %</span>
+      <span><i style="display:inline-block;width:10px;height:3px;background:var(--amber);border-radius:2px;vertical-align:middle"></i> XF 当日成本 $</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="hd"><h2>完整面板</h2><span class="sub">FULL MONITOR</span></div>
+    <p style="font-size:13px;color:var(--ink-2);line-height:1.7">本页是 jivonlab.com 的概览入口；完整的逐账号明细、历史窗口与告警在原版 Coding Plan 面板：</p>
+    <p style="margin-top:10px"><a href="https://jivonkiang.github.io/coding-plan-monitor/">打开 coding-plan-monitor 完整面板 →</a>&nbsp;&nbsp;<a href="https://monitor.jivonlab.com">或 monitor.jivonlab.com →</a></p>
+  </div>
+
+</main>
+
+<footer><span>jivonlab.com · coding</span><span>数据源：coding-plan-monitor/data.json（每 30 min 采集）</span></footer>
+
+<script>
+var DATA_URL='https://jivonkiang.github.io/coding-plan-monitor/data.json';
+function $(id){return document.getElementById(id)}
+function fmt(n){if(n==null)return '—';if(n>=1000)return (n/1000).toFixed(1)+'k';return String(Math.round(n*10)/10)}
+function pctColor(p){return p>=90?'var(--red)':(p>=75?'var(--amber)':'var(--accent)')}
+function bar(p){return '<i style="width:'+Math.min(100,Math.max(2,p))+'%;background:'+pctColor(p)+'"></i>'}
+
+function drawRoute(){
+  var svg=$('rtSvg'),W=svg.parentElement.clientWidth||880,H=230;
+  svg.setAttribute('viewBox','0 0 '+W+' '+H);
+  var ax=8,ay=H/2,hx=W/2,hy=H/2,px=W-8,py=H/2;
+  var wire=document.createElementNS('http://www.w3.org/2000/svg','path');
+  wire.setAttribute('d','M '+(ax+130)+' '+ay+' C '+(ax+240)+' '+ay+' '+(hx-110)+' '+hy+' '+(hx-30)+' '+hy);
+  wire.setAttribute('class','rt-wire live');svg.appendChild(wire);
+  var wire2=document.createElementNS('http://www.w3.org/2000/svg','path');
+  wire2.setAttribute('d','M '+(hx+30)+' '+hy+' C '+(hx+110)+' '+hy+' '+(px-220)+' '+py+' '+(px-190)+' '+py);
+  wire2.setAttribute('class','rt-wire live');svg.appendChild(wire2);
+  var pkt=document.createElementNS('http://www.w3.org/2000/svg','circle');
+  pkt.setAttribute('r','4.2');pkt.setAttribute('class','rt-pkt');
+  var ani=document.createElementNS('http://www.w3.org/2000/svg','animateMotion');
+  ani.setAttribute('dur','2.6s');ani.setAttribute('repeatCount','indefinite');
+  ani.setAttribute('path','M '+(ax+130)+' '+ay+' C '+(ax+240)+' '+ay+' '+(hx-110)+' '+hy+' '+(hx-30)+' '+hy+' L '+(hx+30)+' '+hy+' C '+(hx+110)+' '+hy+' '+(px-220)+' '+py+' '+(px-190)+' '+py);
+  pkt.appendChild(ani);svg.appendChild(pkt);
+}
+
+function render(d){
+  $('upd').classList.remove('stale');
+  $('upd').textContent='更新于 '+new Date(d.ts).toLocaleString('zh-CN');
+  var live=$('live');live.style.background='var(--green)';live.style.boxShadow='0 0 0 4px rgba(14,90,80,.15)';
+  var lg=$('logo');lg.classList.add('wag');setTimeout(function(){lg.classList.remove('wag')},1600);
+
+  // 火山
+  var v=d.volc;
+  if(v&&v.periods){
+    $('volcTier').textContent=v.planName||v.tier||'Pro';
+    $('volcSub').textContent=(v.user||'')+' · '+v.profile;
+    var html='';
+    v.periods.forEach(function(p){
+      html+='<div class="v3row"><span>'+p.label+'</span><b>'+fmt(p.used)+'/'+fmt(p.cap)+'</b><div class="v3bar">'+bar(p.pct||0)+'</div><span style="flex:0 0 44px;text-align:right;font-family:var(--mono)">'+(p.pct!=null?p.pct.toFixed(1)+'%':'—')+'</span></div>';
+    });
+    $('volcBars').innerHTML=html;
+    $('volcExp').textContent='套餐到期：'+(v.expiresAt?v.expiresAt.slice(0,10):'—')+' · 5h 窗口重置：'+(v.periods[0]&&v.periods[0].reset?new Date(v.periods[0].reset).toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'}):'—');
+  }else{
+    $('volcCard').insertAdjacentHTML('beforeend','<div class="errnote">火山读数暂缺</div>');
+  }
+
+  // 账号矩阵
+  var acc='';
+  (d.volcAccounts||[]).forEach(function(a){
+    var c=a.coding&&a.coding.periods? a.coding.periods:null;
+    var sess=c?c[0]:null;
+    acc+='<div class="tile"><div class="nm">火山账号 '+a.label+'</div><div class="vl">'+(sess?(sess.pct!=null?sess.pct.toFixed(0)+'%':'空闲'):'—')+'</div><div class="ft"><div class="bar">'+(sess?bar(sess.pct||0):'')+'</div></div><div class="sb">'+(sess?sess.label+' '+fmt(sess.used)+'/'+fmt(sess.cap):'无读数')+'</div></div>';
+  });
+  if(d.volcAgent){
+    var ag=d.volcAgent.periods&&d.volcAgent.periods[2];
+    acc+='<div class="tile"><div class="nm">火山 Agent Plan</div><div class="vl">'+(ag&&ag.cap?fmt(ag.used)+'/'+fmt(ag.cap):'空闲')+'</div><div class="ft"><div class="bar">'+(ag?bar(ag.pct||0):'')+'</div></div><div class="sb">月窗 '+(ag&&ag.pct!=null?ag.pct.toFixed(1)+'%':'—')+'</div></div>';
+  }
+  $('accTiles').innerHTML=acc;
+
+  // 池与余额
+  var pl='';
+  if(d.deepseek)pl+='<div class="tile"><div class="nm">DeepSeek 余额</div><div class="vl">'+(d.deepseek.isAvailable?'$'+fmt(d.deepseek.total||0):'不可用')+'</div><div class="ft"><div class="bar"><i style="width:'+(d.deepseek.isAvailable?Math.min(100,((d.deepseek.total||0)/(d.deepseek.granted||1))*100):100)+'%;background:'+(d.deepseek.isAvailable?'var(--accent)':'var(--red)')+'"></i></div></div><div class="sb">已充值 '+fmt(d.deepseek.toppedUp||0)+'</div></div>';
+  if(d.magpieHealth)pl+='<div class="tile"><div class="nm">Magpie 池可用</div><div class="vl">'+d.magpieHealth.available+'/'+d.magpieHealth.total+'</div><div class="ft"><div class="bar"><i style="width:'+((d.magpieHealth.available/(d.magpieHealth.total||1))*100)+'%;background:'+(d.magpieHealth.available>0?'var(--accent)':'var(--red)')+'"></i></div></div><div class="sb">2h 请求 '+fmt(d.magpieHealth.req2h||0)+'</div></div>';
+  if(d.xf&&!d.xf.error&&d.xf.balance!=null)pl+='<div class="tile"><div class="nm">XF 中转余额</div><div class="vl">$'+fmt(d.xf.balance)+'</div><div class="ft"><div class="bar"><i style="width:'+Math.min(100,(d.xf.balance/100)*100)+'%;background:'+pctColor(100-(d.xf.balance/100*100))+'"></i></div></div><div class="sb">告警线 $100</div></div>';
+  else pl+='<div class="tile"><div class="nm">XF 中转</div><div class="vl">—</div><div class="sb">读数暂缺</div></div>';
+  if(d.qianfan&&!d.qianfan.error)pl+='<div class="tile"><div class="nm">千帆</div><div class="vl">'+fmt(d.qianfan.balance??d.qianfan.total??0)+'</div><div class="sb">套餐资源</div></div>';
+  $('poolTiles').innerHTML=pl;
+
+  // 上游状态
+  $('provTag').textContent=d.magpieHealth&&d.magpieHealth.available>0?'LIVE':'DEGRADED';
+  $('provVolc').textContent='火山 · '+(v&&v.periods&&v.periods[0]?(v.periods[0].pct>=100?'5h 窗满':v.periods[0].pct.toFixed(0)+'%'):'—');
+  $('provDs').textContent='DeepSeek · '+(d.deepseek&&d.deepseek.isAvailable?'$'+fmt(d.deepseek.total):'不可用');
+  $('provMh').textContent='Magpie 池 · '+(d.magpieHealth?d.magpieHealth.available+'/'+d.magpieHealth.total:'—');
+  var prov=$('rtProv');
+  if(d.magpieHealth&&d.magpieHealth.available===0){prov.classList.add('bad');$('provTag').textContent='DOWN'}
+
+  // spark：近 30 日
+  var daily=(d.daily||[]).slice(-30);
+  if(daily.length){
+    var W2=880,H2=120,pad=6,n=daily.length,pts1='',pts2='',maxCost=1;
+    daily.forEach(function(r){maxCost=Math.max(maxCost,r.xfCost||0)});
+    var path1='',path2='',area='';
+    daily.forEach(function(r,i){
+      var x=pad+i*(W2-2*pad)/(n-1||1);
+      var y1=H2-8-((r.vMonthly||0)/100)*(H2-20);
+      var y2=H2-8-((r.xfCost||0)/maxCost)*(H2-20);
+      path1+=(i?'L':'M')+x.toFixed(1)+' '+y1.toFixed(1)+' ';
+      path2+=(i?'L':'M')+x.toFixed(1)+' '+y2.toFixed(1)+' ';
+    });
+    var svg=$('spark');
+    svg.innerHTML='<path d="'+path1+'" fill="none" stroke="var(--accent)" stroke-width="1.8"/>'+
+      '<path d="'+path2+'" fill="none" stroke="var(--amber)" stroke-width="1.4" opacity=".85"/>';
+  }
+}
+
+function fail(){$('upd').textContent='数据暂不可达（直连 data.json 失败）';$('upd').classList.add('stale');$('live').style.background='var(--red)';$('live').style.boxShadow='none'}
+
+fetch(DATA_URL,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(render).catch(fail);
+drawRoute();
+</script>
+</body>
+</html>

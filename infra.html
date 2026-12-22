@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7F5EF">
+<title>两机协作 · Jivon Lab</title>
+<style>
+:root{
+  --paper:#F7F5EF; --ink:#191B1E; --ink-2:#454A51; --muted:#84898F;
+  --line:#E4DFD3; --line-2:#CCC6B8;
+  --accent:#0E5A50; --accent-bg:#E4EEEA;
+  --serif:"Iowan Old Style","Palatino Linotype","Songti SC","Noto Serif SC",Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:ui-monospace,"SF Mono","Cascadia Code",Consolas,"JetBrains Mono",Menlo,monospace;
+  --card:#FFFFFF; --card2:#F1EFE8;
+  --amber:#B45309;
+}
+@media (prefers-color-scheme:dark){
+:root{--paper:#0B0D0E;--ink:#EAEAE6;--ink-2:#B4B8BC;--muted:#7E848B;--line:#22272B;--line-2:#383E44;
+  --accent:#6FC7B9;--accent-bg:rgba(111,199,185,.12);--card:#14171B;--card2:#1B1F24;--amber:#f2b544;}
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);background-image:radial-gradient(760px 380px at 18% -8%,rgba(14,90,80,.06),transparent 62%);
+  color:var(--ink);font-family:var(--sans);font-size:14px;padding:0 16px 56px}
+main{max-width:920px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:10px;padding:14px 0 12px;
+  background:linear-gradient(180deg,var(--paper) 72%,transparent);max-width:920px;margin:0 auto}
+.brand{font-family:var(--serif);font-size:14.5px}
+.brand b{color:var(--accent)}
+.back{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-left:auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card h2{font-family:var(--serif);font-weight:400;font-size:17px;margin-bottom:6px}
+.hd{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px}
+.sub{font-family:var(--mono);font-size:11px;color:var(--muted)}
+p.desc{font-size:13px;color:var(--ink-2);line-height:1.75}
+.machines{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch}
+.machine{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--card2)}
+.machine .role{font-family:var(--mono);font-size:10px;color:var(--accent);letter-spacing:.18em;margin-bottom:8px}
+.machine h3{font-family:var(--serif);font-weight:400;font-size:17px;margin-bottom:6px}
+.machine p{font-size:12.5px;color:var(--ink-2);line-height:1.65}
+.link-mid{display:flex;align-items:center;justify-content:center}
+.link-mid svg{width:64px;height:36px;overflow:visible;color:var(--accent)}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{font-family:var(--mono);font-size:11.5px;color:var(--ink-2);border:1px solid var(--line);border-radius:999px;padding:6px 14px;letter-spacing:.04em}
+.chip.risk{color:var(--amber);border-color:var(--amber)}
+.list{display:flex;flex-direction:column;gap:8px}
+.row{display:flex;align-items:baseline;gap:10px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card2)}
+.row .t{font-family:var(--mono);font-size:11px;color:var(--accent);flex:0 0 96px}
+.row .d{font-size:12.5px;color:var(--ink-2)}
+footer{max-width:920px;margin:18px auto 0;border-top:1px solid var(--line);padding-top:16px;display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);font-family:var(--mono)}
+@media (max-width:760px){.machines{grid-template-columns:1fr}.link-mid{transform:rotate(90deg)}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand">JIVON<b>LAB</b> · 两机协作</div>
+  <a class="back" href="index.html">← 返回首页</a>
+</div>
+<main>
+
+  <div class="card">
+    <div class="hd"><h2>拓扑</h2><span class="sub">TOPOLOGY · TAILSCALE MESH</span></div>
+    <div class="machines">
+      <div class="machine">
+        <div class="role">HQ · 生产本部</div>
+        <h3>西安 · DESKTOP-H4AJ2BV</h3>
+        <p>数据 · 代码 · 算力 · 知识库 Vault · 稿件唯一修订权。自动化中枢与全部计划任务驻扎于此。</p>
+      </div>
+      <div class="link-mid">
+        <svg viewBox="0 0 64 36" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M4 18 C 18 18 18 10 32 10 C 46 10 46 18 60 18" stroke-dasharray="5 4"/>
+          <circle cx="32" cy="10" r="3.4" fill="currentColor" stroke="none"/>
+          <path d="M2 14 L8 18 L2 22" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="machine">
+        <div class="role">TERMINAL · 终验终端</div>
+        <h3>雷神 · DESKTOP-U3OV19N</h3>
+        <p>投稿材料校验 · 人工核对 · 投稿操作终验。面向期刊系统的操作一律在此落手指。</p>
+      </div>
+    </div>
+    <div class="chips" style="margin-top:14px">
+      <span class="chip">Tailscale 组网</span>
+      <span class="chip">阿里云中继 · 远程桌面</span>
+      <span class="chip">秘书 → 微信交付（仅此通道）</span>
+      <span class="chip risk">禁远程断网自伤 · 重连只 tailscale up</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="hd"><h2>自动化矩阵（节选）</h2><span class="sub">SCHEDULED · 计划任务兜底</span></div>
+    <div class="list">
+      <div class="row"><span class="t">07:00</span><span class="d">晨间派单 → 07:30 邮箱晨报 → 08:15 巡查</span></div>
+      <div class="row"><span class="t">04:00–04:52</span><span class="d">凌晨跑批档：任务审计 · 分拣 · 转正 · 烧包</span></div>
+      <div class="row"><span class="t">08:00</span><span class="d">FDiskWatch 磁盘巡检 + 日志轮转</span></div>
+      <div class="row"><span class="t">08:10</span><span class="d">Leadbook 收官账追加（幂等编号）</span></div>
+      <div class="row"><span class="t">09:40</span><span class="d">G55 条文闸三层巡检（注册表对账）</span></div>
+      <div class="row"><span class="t">17:30</span><span class="d">T2 进度催收单（小老板制）</span></div>
+      <div class="row"><span class="t">23:30</span><span class="d">Git 每日快照（含异地镜像链）</span></div>
+      <div class="row"><span class="t">每 3 分钟</span><span class="d">Magpie 供应哨兵 · 分层判活（PS IWR）</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="hd"><h2>哨兵与告警</h2><span class="sub">SENTINELS</span></div>
+    <p class="desc">告警唯一通道 wb_notify（A 级 LOUD 直发，B 级 30 分钟汇总）；哨兵分层铁律：只探上游＝盲区，判活用真实 HTTP 探针禁 curl 假阴性。额度哨兵（XF/中转）逐小时盯余额与烧干速度，超线自动告警。</p>
+  </div>
+
+</main>
+<footer><span>jivonlab.com · infra</span><span>告警必达 · 事件驱动禁轮询</span></footer>
+</body>
+</html>

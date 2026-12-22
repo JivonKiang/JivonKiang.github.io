@@ -5,588 +5,215 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F7F5EF">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0B0D0E">
-<title>Jivon Lab · 科研统一工作台</title>
-<meta name="description" content="Jivon Lab — 科研、财务、投稿、知识库与两机协作的统一工作台">
+<title>Fan Jiang · Jivon Lab</title>
+<meta name="description" content="Fan Jiang — 医学研究者 × 金融分析师 × 全栈开发者。Jivon Lab 个人展示页与实验室各模块详情入口。">
 <style>
 :root{
-  --bg:#F7F5EF;
-  --panel:#FFFFFF;
-  --panel-2:#F1EFE8;
-  --line:rgba(25,27,30,.10);
-  --ink:#191B1E;
-  --ink-dim:#454A51;
-  --ink-faint:#84898F;
-  --accent:#0E5A50;
-  --accent-soft:rgba(14,90,80,.10);
-  --accent-line:rgba(14,90,80,.45);
-  --glow:rgba(14,90,80,.10);
-  --risk:#B45309;
-  --risk-line:rgba(180,83,9,.4);
-  --dock-bg:rgba(247,245,239,.92);
+  --paper:#F7F5EF; --card:#FFFFFF; --card2:#F1EFE8;
+  --ink:#191B1E; --ink-2:#454A51; --muted:#84898F;
+  --line:#E4DFD3; --line-2:#CCC6B8;
+  --accent:#0E5A50; --accent-bg:#E4EEEA;
+  --glow:rgba(14,90,80,.07);
+  --serif:"Iowan Old Style","Palatino Linotype","Songti SC","Noto Serif SC",Georgia,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --mono:ui-monospace,"SF Mono","Cascadia Code",Consolas,"JetBrains Mono",Menlo,monospace;
 }
 @media (prefers-color-scheme:dark){
 :root{
-  --bg:#0B0D0E;
-  --panel:#14171B;
-  --panel-2:#1B1F24;
-  --line:rgba(234,234,230,.09);
-  --ink:#EAEAE6;
-  --ink-dim:#B4B8BC;
-  --ink-faint:#7E848B;
-  --accent:#6FC7B9;
-  --accent-soft:rgba(111,199,185,.12);
-  --accent-line:rgba(111,199,185,.45);
-  --glow:rgba(111,199,185,.08);
-  --risk:#f2b544;
-  --risk-line:rgba(242,181,68,.4);
-  --dock-bg:rgba(11,13,14,.92);
+  --paper:#0B0D0E; --card:#14171B; --card2:#1B1F24;
+  --ink:#EAEAE6; --ink-2:#B4B8BC; --muted:#7E848B;
+  --line:#22272B; --line-2:#383E44;
+  --accent:#6FC7B9; --accent-bg:rgba(111,199,185,.12);
+  --glow:rgba(111,199,185,.06);
 }
 }
-*{margin:0;padding:0;box-sizing:border-box}
-/* 视口锁定（2026-11-08 WO-52：禁左右拖动与橡皮筋弹跳——iOS Safari 下 body 级 overflow-x:hidden 会失效，必须 html 级） */
-html{
-  overflow-x:hidden;
-  overscroll-behavior:none;
-}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
 body{
-  background:var(--bg);
-  color:var(--ink);
-  font-family:Georgia,"Noto Serif SC","Songti SC",serif;
-  line-height:1.6;
-  min-height:100vh;
-  position:relative;
-  overflow-x:hidden;
+  background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;
+  background-image:radial-gradient(900px 460px at 20% -8%,var(--glow),transparent 62%);
+  min-height:100vh;position:relative;overflow-x:hidden;
 }
-/* grain 纹理 + 顶部光晕 */
-body::before{
-  content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.05;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-body::after{
-  content:"";position:absolute;top:-180px;left:50%;transform:translateX(-50%);
-  width:900px;height:420px;pointer-events:none;z-index:0;
-  background:radial-gradient(ellipse at center,var(--glow),transparent 65%);
-}
-.wrap{max-width:1120px;margin:0 auto;padding:0 28px;position:relative;z-index:2}
-.mono{font-family:"JetBrains Mono","SF Mono",Consolas,monospace}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.04;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px;position:relative;z-index:2}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
 
-/* topbar */
-.topbar{
-  display:flex;justify-content:space-between;align-items:center;
-  padding:22px 0;border-bottom:1px solid var(--line);
-}
-.topbar .brand{font-size:14px;letter-spacing:.12em;color:var(--ink-dim)}
-.topbar .brand b{color:var(--ink);font-weight:400}
-.topbar .clock{font-size:12px;color:var(--ink-faint);letter-spacing:.08em}
+/* 顶栏 */
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+.brand{font-family:var(--serif);font-size:15px;letter-spacing:.14em}
+.brand b{color:var(--accent)}
+nav{display:flex;gap:22px}
+nav a{font-size:13px;color:var(--muted);text-decoration:none;letter-spacing:.06em;transition:color .2s}
+nav a:hover{color:var(--accent)}
 
-/* hero */
-.hero{padding:96px 0 72px}
-.hero .kicker{
-  font-size:12px;letter-spacing:.32em;color:var(--accent);
-  font-family:"JetBrains Mono",Consolas,monospace;
-  text-transform:uppercase;margin-bottom:26px;
-}
-.hero h1{
-  font-size:clamp(34px,5.4vw,58px);font-weight:400;line-height:1.28;
-  letter-spacing:.02em;max-width:760px;
-}
-.hero h1 em{font-style:normal;color:var(--accent)}
-.hero .rule{
-  margin-top:44px;height:1px;
-  background:linear-gradient(90deg,var(--accent),transparent);
-}
+/* Hero */
+.hero{padding:110px 0 84px;position:relative}
+.hero .role{font-family:var(--mono);font-size:12px;letter-spacing:.34em;color:var(--accent);text-transform:uppercase;margin-bottom:28px}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(46px,8vw,88px);line-height:1.06;letter-spacing:.01em}
+.hero h1 .dot{color:var(--accent)}
+.hero .sub{margin-top:26px;font-family:var(--serif);font-size:clamp(17px,2.4vw,22px);color:var(--ink-2);max-width:34em;line-height:1.7}
+.hero .meta{margin-top:36px;display:flex;gap:12px;flex-wrap:wrap}
+.hero .meta span{font-family:var(--mono);font-size:11.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 14px;letter-spacing:.05em}
+.hero .meta span.hl{color:var(--accent);border-color:var(--accent);background:var(--accent-bg)}
+.hero .rule{margin-top:56px;height:1px;background:linear-gradient(90deg,var(--accent),transparent 70%)}
 
-/* 12 列网格 */
-.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:20px;padding:8px 0 88px}
-.span7{grid-column:span 7}.span5{grid-column:span 5}
-.span4{grid-column:span 4}.span8{grid-column:span 8}.span12{grid-column:span 12}
+/* 模块区 */
+.modules{padding:8px 0 72px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:26px}
+.sec-head h2{font-family:var(--serif);font-weight:400;font-size:26px}
+.sec-head .n{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.2em}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.c3{grid-column:span 3}.c4{grid-column:span 4}.c6{grid-column:span 6}.c12{grid-column:span 12}
 
-/* 卡片 */
-.card{
-  display:block;position:relative;overflow:hidden;
-  background:linear-gradient(160deg,var(--panel),var(--panel-2));
-  border:1px solid var(--line);border-radius:14px;
-  padding:30px 30px 26px;text-decoration:none;color:inherit;
-  transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s;
+/* 模块卡：全部可点击 */
+a.mod{
+  display:flex;flex-direction:column;position:relative;overflow:hidden;
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:24px;text-decoration:none;color:inherit;min-height:190px;
+  transition:transform .3s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .3s;
 }
-a.card:hover{transform:translateY(-4px);border-color:var(--accent-line)}
-.seal{
-  position:absolute;top:24px;right:24px;width:44px;height:44px;
-  display:flex;align-items:center;justify-content:center;
-  border:1px solid var(--accent-line);border-radius:8px;
-  color:var(--accent);font-size:20px;
-  background:var(--accent-soft);
-  font-family:"Noto Serif SC",serif;
-}
-.card .tag{
-  font-family:"JetBrains Mono",Consolas,monospace;
-  font-size:11px;letter-spacing:.22em;color:var(--ink-faint);
-  text-transform:uppercase;margin-bottom:14px;
-}
-.card h3{font-size:23px;font-weight:400;letter-spacing:.03em;margin-bottom:10px}
-.card p{font-size:14px;color:var(--ink-dim);max-width:34em}
-.stats{display:flex;gap:26px;margin-top:24px;flex-wrap:wrap}
-.stats .s{display:flex;flex-direction:column;gap:3px}
-.stats .v{font-family:"JetBrains Mono",Consolas,monospace;font-size:15px;color:var(--ink)}
-.stats .k{font-size:11px;color:var(--ink-faint);letter-spacing:.1em}
-.go{
-  display:inline-block;margin-top:22px;font-size:12px;color:var(--accent);
-  font-family:"JetBrains Mono",Consolas,monospace;letter-spacing:.1em;
-}
-a.card:hover .go::after{content:" →"}
+a.mod:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 10px 30px -18px var(--accent)}
+.mod .idx{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.2em;margin-bottom:14px}
+.mod .glyph{position:absolute;top:20px;right:20px;width:40px;height:40px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;font-size:19px;
+  color:var(--accent);background:var(--accent-bg);border:1px solid var(--line);font-family:var(--serif)}
+.mod h3{font-family:var(--serif);font-weight:400;font-size:20px;margin-bottom:8px;letter-spacing:.02em}
+.mod p{font-size:13px;color:var(--ink-2);line-height:1.65;flex:1}
+.mod .foot{margin-top:16px;display:flex;justify-content:space-between;align-items:center}
+.mod .foot .k{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.08em}
+.mod .go{font-family:var(--mono);font-size:12px;color:var(--accent)}
+a.mod:hover .go::after{content:" →"}
+.mod.wide p{max-width:46em}
 
-/* 科研闭环 pipeline */
-.pipe{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:26px}
-.step{border-top:1px solid var(--line);padding-top:12px}
-.step .n{font-family:"JetBrains Mono",Consolas,monospace;font-size:11px;color:var(--accent);letter-spacing:.15em}
-.step .t{font-size:14px;margin-top:6px}
-.step .e{font-size:11px;color:var(--ink-faint);font-family:"JetBrains Mono",Consolas,monospace;margin-top:2px}
+/* 底部条 */
+.footer-links{border-top:1px solid var(--line);padding:34px 0 30px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{font-family:var(--mono);font-size:11.5px;color:var(--ink-2);border:1px solid var(--line);border-radius:999px;padding:6px 14px;text-decoration:none;letter-spacing:.04em;transition:border-color .2s,color .2s}
+a.chip:hover{border-color:var(--accent);color:var(--accent)}
+footer{border-top:1px solid var(--line);padding:22px 0 34px;display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-family:var(--mono);letter-spacing:.06em}
 
-/* 两机协作 arch */
-.arch{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
-.node{background:rgba(236,231,221,.03);border:1px solid var(--line);border-radius:10px;padding:18px}
-.node .role{font-family:"JetBrains Mono",Consolas,monospace;font-size:11px;color:var(--accent);letter-spacing:.18em;margin-bottom:8px}
-.node .name{font-size:16px;margin-bottom:6px}
-.node .duty{font-size:12.5px;color:var(--ink-dim)}
-.sec-links{display:flex;gap:12px;margin-top:16px;flex-wrap:wrap}
-.sec-link{
-  font-family:"JetBrains Mono",Consolas,monospace;font-size:11.5px;
-  color:var(--ink-dim);border:1px solid var(--line);border-radius:99px;
-  padding:6px 14px;letter-spacing:.06em;
-}
-.sec-link.wechat{color:#7fae8f;border-color:rgba(127,174,143,.35)}
-
-/* 架构总览 */
-.layers{display:flex;flex-direction:column;gap:0;margin-top:26px}
-.layer{
-  background:rgba(236,231,221,.03);border:1px solid var(--line);border-radius:10px;
-  padding:16px 18px;position:relative;
-}
-.layer .role{
-  font-family:"JetBrains Mono",Consolas,monospace;font-size:11px;
-  color:var(--accent);letter-spacing:.18em;margin-bottom:8px;
-}
-.layer .name{font-size:15px;margin-bottom:6px}
-.layer .duty{font-size:12.5px;color:var(--ink-dim)}
-.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
-.chip{
-  font-family:"JetBrains Mono",Consolas,monospace;font-size:11px;
-  color:var(--ink-dim);border:1px solid var(--line);border-radius:99px;
-  padding:4px 12px;letter-spacing:.05em;
-}
-.chip.risk{color:var(--risk);border-color:var(--risk-line)}
-.l-arrow{
-  text-align:center;color:var(--ink-faint);font-size:14px;line-height:1;
-  padding:6px 0;font-family:"JetBrains Mono",Consolas,monospace;
-}
-
-/* SVG 架构图嵌入 */
-.arch-svg{margin-top:26px;width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px;background:#faf8f4}
-
-/* 自动化与制度 */
-.auto-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
-.auto-col{background:rgba(236,231,221,.03);border:1px solid var(--line);border-radius:10px;padding:18px}
-.auto-col .role{font-family:"JetBrains Mono",Consolas,monospace;font-size:11px;color:var(--accent);letter-spacing:.18em;margin-bottom:10px}
-.rule-list{list-style:none;font-size:12.5px;color:var(--ink-dim);display:flex;flex-direction:column;gap:8px}
-.rule-list li{padding-left:16px;position:relative;line-height:1.5}
-.rule-list li::before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px;border-radius:2px;background:var(--accent);opacity:.55}
-
-/* footer */
-footer{
-  border-top:1px solid var(--line);padding:26px 0 34px;
-  display:flex;justify-content:space-between;align-items:center;
-  font-size:12px;color:var(--ink-faint);letter-spacing:.08em;
-}
-
-/* staggered reveal */
-@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .reveal{opacity:0;animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards}
 .d1{animation-delay:.05s}.d2{animation-delay:.15s}.d3{animation-delay:.25s}
 .d4{animation-delay:.35s}.d5{animation-delay:.45s}.d6{animation-delay:.55s}
 
-/* 底部 thumb-zone dock（仅移动端显示） */
-.dock{display:none}
-/* 手机端专属 App 头部与内容容器（桌面隐藏） */
-.mhead,.mscroll{display:none}
-
-/* 入口卡附注拆分（桌面端内联弱化） */
-.entry-list .chip .sub{color:var(--ink-faint);font-size:12px}
-.entry-list .chip .sub::before{content:" · "}
-
-/* 响应式 · 移动端专项（2026-11-08 WO-55：App 化重做——外壳硬锁禁一切页面滚动，滚动只发生在内容区） */
 @media (max-width:900px){
-  /* ── 外壳硬锁：页面本体不可滚、不可拖、不可弹（position:fixed 是 iOS/鸿蒙真机唯一可靠的禁滚法） ── */
-  html,body{
-    position:fixed;inset:0;
-    width:100%;height:100%;
-    overflow:hidden;
-    overscroll-behavior:none;
-  }
-
-  /* 桌面版内容整体让位 */
-  .wrap,.dock,footer{display:none}
-
-  /* ── 手机端 App 布局：固定头 + 内部滚动区 ── */
-  body{
-    display:flex;flex-direction:column;
-    background:var(--bg);
-    font-family:Georgia,"Noto Serif SC","Songti SC",serif;
-    color:var(--ink);
-    line-height:1.5;
-  }
-  .mhead{
-    display:block;flex:none;
-    padding:calc(14px + env(safe-area-inset-top)) 20px 18px;
-    background:linear-gradient(170deg,var(--accent-soft),transparent 70%);
-    border-bottom:1px solid var(--line);
-  }
-  .mhead-top{display:flex;justify-content:space-between;align-items:baseline}
-  .mhead-brand{font-size:13px;letter-spacing:.18em;color:var(--accent);font-weight:600}
-  .mhead-date{font-size:11px;color:var(--ink-faint);letter-spacing:.05em}
-  .mhead-title{margin-top:10px;font-size:30px;font-weight:600;letter-spacing:.04em;line-height:1.2}
-  .mhead-sub{margin-top:6px;font-size:12.5px;color:var(--ink-dim);letter-spacing:.06em}
-
-  .mscroll{
-    display:block;flex:1 1 auto;
-    overflow-y:auto;overflow-x:hidden;
-    -webkit-overflow-scrolling:touch;
-    overscroll-behavior-y:contain;
-    padding:12px 14px 16px;
-  }
-
-  /* 两列四行网格（8 卡 2×4 方卡网格），MD3 动态色每卡独立主题 */
-  .mnav{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .mcard{
-    display:flex;flex-direction:column;justify-content:space-between;
-    padding:13px 14px 12px;min-height:118px;
-    background:var(--panel);
-    border:1px solid var(--line);border-radius:20px;
-    box-shadow:0 2px 8px rgba(20,24,28,.06),0 1px 2px rgba(20,24,28,.04);
-    text-decoration:none;color:var(--ink);
-    -webkit-tap-highlight-color:transparent;
-  }
-  .mcard:active{transform:scale(.97);transition:transform .12s}
-  .mcard .mico{
-    flex:none;width:40px;height:40px;margin-bottom:10px;
-    display:flex;align-items:center;justify-content:center;
-    font-family:"Noto Serif SC",serif;font-size:19px;
-    color:var(--c,#0E5A50);
-    background:color-mix(in srgb,var(--c,#0E5A50) 12%,transparent);
-    border-radius:14px;
-  }
-  .mcard .mtx{display:flex;flex-direction:column;gap:2px;min-width:0}
-  .mcard .mtx b{font-size:15.5px;font-weight:600;letter-spacing:.02em}
-  .mcard .mtx i{
-    font-style:normal;font-size:11px;color:var(--ink-faint);letter-spacing:.03em;
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-  }
-  .mcard.arrow::after{
-    content:"›";position:absolute;right:14px;bottom:10px;
-    font-size:18px;line-height:1;color:var(--ink-faint);opacity:.5;
-  }
-  .mcard{position:relative}
-  /* 每卡主题色（亮暗自动适配：dark 段的 --c 由下覆 media 给出） */
-  .mcard.c1{--c:#0E7C6B}.mcard.c2{--c:#0E5A8A}
-  .mcard.c3{--c:#7A4FBF}.mcard.c4{--c:#B45309}
-  .mcard.c5{--c:#946B00}.mcard.c6{--c:#2E7D32}
-  .mcard.c7{--c:#0E5A50}.mcard.c8{--c:#B4235E}
+  .c3,.c4{grid-column:span 6}.c6{grid-column:span 12}
+  .hero{padding:72px 0 56px}
 }
-@media (prefers-color-scheme:dark){
-  .mcard.c1{--c:#6FC7B9}.mcard.c2{--c:#7FB3E8}
-  .mcard.c3{--c:#B79CF0}.mcard.c4{--c:#F2B544}
-  .mcard.c5{--c:#E3C05C}.mcard.c6{--c:#8FD694}
-  .mcard.c7{--c:#6FC7B9}.mcard.c8{--c:#F472A0}
+@media (max-width:560px){
+  .c3,.c4{grid-column:span 12}
+  nav{display:none}
 }
-/* 桌面端隐藏手机组件，保持原版式不动 */
-@media (min-width:901px){.dock,.mhead,.mscroll{display:none}}
 </style>
 </head>
 <body>
-<header class="mhead">
-  <div class="mhead-top">
-    <span class="mhead-brand">Jivon Lab</span>
-    <span class="mhead-date mono" id="mdate">—</span>
-  </div>
-  <h1 class="mhead-title">科研工作台</h1>
-  <p class="mhead-sub">财务 · 投稿 · 学术 · 档案，一张桌子</p>
-</header>
-<main class="mscroll">
-  <nav class="mnav" aria-label="站点入口">
-    <a class="mcard c1 arrow" href="https://monitor.jivonlab.com"><span class="mico">财</span><span class="mtx"><b>经费面板</b><i>额度 · 成本 · 余额</i></span></a>
-    <a class="mcard c2 arrow" href="https://board.jivonlab.com/"><span class="mico">投</span><span class="mtx"><b>投稿面板</b><i>在审追踪 · 选刊</i></span></a>
-    <a class="mcard c3 arrow" href="dashboard.html#/dashboard"><span class="mico">学</span><span class="mtx"><b>学术面板</b><i>产出 · 数据总览</i></span></a>
-    <a class="mcard c4 arrow" href="scholar.html"><span class="mico">档</span><span class="mtx"><b>学者档案</b><i>ORCID · PubMed · Scopus</i></span></a>
-    <a class="mcard c5 arrow" href="rules.html"><span class="mico">规</span><span class="mtx"><b>实验室制度</b><i>手册 · 提案 · 红线</i></span></a>
-    <a class="mcard c6 arrow" href="https://board.jivonlab.com/keyan"><span class="mico">研</span><span class="mtx"><b>氪研看板</b><i>科研推进 · 看板</i></span></a>
-    <a class="mcard c7 arrow" href="https://board.jivonlab.com/kb"><span class="mico">识</span><span class="mtx"><b>知识库</b><i>学习卡 · 文献</i></span></a>
-    <a class="mcard c8 arrow" href="https://invest.jivonlab.com"><span class="mico">资</span><span class="mtx"><b>投资面板</b><i>持仓 · 信号 · 回测</i></span></a>
-  </nav>
-</main>
 <div class="wrap">
 
   <header class="topbar reveal d1">
-    <div class="brand mono"><b>jivonlab.com</b></div>
-    <div class="clock mono" id="clock">—</div>
+    <div class="brand">JIVON<b>LAB</b></div>
+    <nav>
+      <a href="scholar.html">档案</a>
+      <a href="dashboard.html#/dashboard">学术面板</a>
+      <a href="rules.html">制度</a>
+      <a href="https://board.jivonlab.com/">投稿看板</a>
+    </nav>
   </header>
 
-  <section class="hero reveal d2">
-    <div class="kicker">Jivon Lab · Unified Workbench</div>
-    <h1>科研的每一段，都在这张桌子上<em>。</em></h1>
-    <div class="rule"></div>
+  <section class="hero">
+    <div class="role reveal d1">Fan Jiang · Personal Page</div>
+    <h1 class="reveal d2">把科研的每一段<br>做成可运行的系统<span class="dot">。</span></h1>
+    <p class="sub reveal d3">医学研究者、金融分析师、全栈开发者。这里是我的一人实验室：从文献消化到稿件投递，从额度监测到两机协作，每条线都有面板、闸门与自动化兜底。</p>
+    <div class="meta reveal d4">
+      <span class="hl">AI 辅助医学</span>
+      <span>虚拟细胞方法链</span>
+      <span>NCD 时序基础模型</span>
+      <span>Xi'an · China</span>
+      <span>Est. 2026</span>
+    </div>
+    <div class="rule reveal d4"></div>
   </section>
 
-  <main class="grid">
-
-    <a class="card span7 detail reveal d3" href="https://monitor.jivonlab.com">
-      <div class="seal">财</div>
-      <div class="tag">Finance · Coding Plan Monitor</div>
-      <h3>财务面板</h3>
-      <p>各模型账号额度、成本与余额的集中监测，每半小时自动采集一次。</p>
-      <div class="stats">
-        <div class="s"><span class="v">5 源</span><span class="k">监测渠道</span></div>
-        <div class="s"><span class="v">30 min</span><span class="k">采集周期</span></div>
-        <div class="s"><span class="v mono">monitor.jivonlab.com</span><span class="k">面板地址</span></div>
-      </div>
-      <span class="go">打开面板</span>
-    </a>
-
-    <a class="card span12 detail reveal d4" href="https://invest.jivonlab.com">
-      <div class="seal">资</div>
-      <div class="tag">Investment · Asset Panel</div>
-      <h3>投资面板</h3>
-      <p>七个投资项目归一：持仓追踪、纳指定投建议、ETF 量化信号与资产配置回测，一张面板看完。</p>
-      <div class="stats">
-        <div class="s"><span class="v">7→1</span><span class="k">项目归一</span></div>
-        <div class="s"><span class="v">每日</span><span class="k">信号更新</span></div>
-        <div class="s"><span class="v mono">invest.jivonlab.com</span><span class="k">面板地址</span></div>
-      </div>
-      <span class="go">打开面板</span>
-    </a>
-
-    <div class="card span5 detail reveal d4">
-      <div class="seal">投</div>
-      <div class="tag">Submission · 学术产出线</div>
-      <h3>学术线</h3>
-      <p>选刊→稿件→校对→投递→在审追踪一条龙；科研闭环是其上游，知识库是其弹药库——三者在此汇合，不再分设面板。</p>
-      <div class="stats">
-        <div class="s"><span class="v">闭环</span><span class="k">上游·实验到结果</span></div>
-        <div class="s"><span class="v">六步</span><span class="k">投递链路</span></div>
-      </div>
-      <span class="go">含投稿三闸与状态追踪</span>
+  <section class="modules">
+    <div class="sec-head reveal d4">
+      <h2>实验室模块</h2>
+      <span class="n mono">07 UNITS · 点击进入详情</span>
     </div>
+    <div class="grid">
 
-    <div class="card span12 detail reveal d5">
-      <div class="seal">环</div>
-      <div class="tag">Research Pipeline · 学术线的上游段</div>
-      <h3>科研闭环</h3>
-      <div class="pipe">
-        <div class="step"><div class="n">01</div><div class="t">实验</div><div class="e">Experiment</div></div>
-        <div class="step"><div class="n">02</div><div class="t">数据制图</div><div class="e">Figures</div></div>
-        <div class="step"><div class="n">03</div><div class="t">结果</div><div class="e">Results</div></div>
-        <div class="step"><div class="n">04</div><div class="t">稿件</div><div class="e">Manuscript</div></div>
-        <div class="step"><div class="n">05</div><div class="t">投稿</div><div class="e">EM · Submit</div></div>
-        <div class="step"><div class="n">06</div><div class="t">结项蒸馏</div><div class="e">Distill</div></div>
-      </div>
+      <a class="mod c6 wide reveal d4" href="coding.html">
+        <span class="glyph">额</span>
+        <div class="idx">01 · CODING PLAN</div>
+        <h3>额度与算力总览</h3>
+        <p>各模型账号的窗口用量、余额与分发链路实时监测：火山三窗口、DeepSeek、Magpie 池、XF 中转。光球路由 + 进度条，每半小时自动采集。</p>
+        <div class="foot"><span class="k">实时读数 · magpie 可视化语言</span><span class="go">进入详情</span></div>
+      </a>
+
+      <a class="mod c6 wide reveal d4" href="submission.html">
+        <span class="glyph">投</span>
+        <div class="idx">02 · SUBMISSION</div>
+        <h3>投稿面板</h3>
+        <p>选刊 → 稿件 → 三闸校验 → 投递 → 在审追踪的完整链路，期刊条款卡与投稿闸群；在投状态由计划任务自动跟踪，点击进入详情与看板。</p>
+        <div class="foot"><span class="k">六步链路 · board.jivonlab.com</span><span class="go">进入详情</span></div>
+      </a>
+
+      <a class="mod c4 reveal d5" href="research.html">
+        <span class="glyph">环</span>
+        <div class="idx">03 · RESEARCH</div>
+        <h3>科研闭环</h3>
+        <p>实验 → 制图 → 结果 → 稿件 → 投稿 → 结项蒸馏的六段闭环，顶刊雷达与拒稿分诊日更。</p>
+        <div class="foot"><span class="k">6 STEPS</span><span class="go">进入详情</span></div>
+      </a>
+
+      <a class="mod c4 reveal d5" href="infra.html">
+        <span class="glyph">协</span>
+        <div class="idx">04 · INFRASTRUCTURE</div>
+        <h3>两机协作</h3>
+        <p>西安生产本部 × 雷神终验终端，Tailscale 组网、阿里云中继、哨兵与计划任务矩阵。</p>
+        <div class="foot"><span class="k">2 MACHINES</span><span class="go">进入详情</span></div>
+      </a>
+
+      <a class="mod c4 reveal d5" href="scholar.html">
+        <span class="glyph">档</span>
+        <div class="idx">05 · PROFILE</div>
+        <h3>学者档案</h3>
+        <p>ORCID / PubMed / Scopus / WOS 学术身份主页，代表作与研究方向。</p>
+        <div class="foot"><span class="k">ORCID · PUBMED</span><span class="go">进入详情</span></div>
+      </a>
+
+      <a class="mod c6 wide reveal d6" href="dashboard.html#/dashboard">
+        <span class="glyph">学</span>
+        <div class="idx">06 · ACADEMIC BOARD</div>
+        <h3>学术面板</h3>
+        <p>在投稿件、期刊状态、课题进度的公开面板，与投稿看板互为表里。</p>
+        <div class="foot"><span class="k">PUBLIC DASHBOARD</span><span class="go">打开面板</span></div>
+      </a>
+
+      <a class="mod c6 wide reveal d6" href="rules.html">
+        <span class="glyph">规</span>
+        <div class="idx">07 · GOVERNANCE</div>
+        <h3>实验室制度</h3>
+        <p>闸门、工单与记忆分层的运行规章——机器怎么跑，规矩怎么立。</p>
+        <div class="foot"><span class="k">GATES · RULES</span><span class="go">进入详情</span></div>
+      </a>
+
     </div>
+  </section>
 
-    <div class="card span4 detail reveal d6">
-      <div class="seal">识</div>
-      <div class="tag">Knowledge · 学术线弹药库</div>
-      <h3>知识库</h3>
-      <p>学习卡与结论沉淀，本地检索优先；为学术线供方法与先例，不另设面板。</p>
-      <div class="stats">
-        <div class="s"><span class="v">Vault</span><span class="k">Obsidian</span></div>
-      </div>
-      <span class="go">本机资产 · 不对外</span>
+  <div class="footer-links reveal d6">
+    <div class="chips">
+      <a class="chip" href="https://monitor.jivonlab.com">monitor.jivonlab.com · 经费面板</a>
+      <a class="chip" href="https://board.jivonlab.com/">board.jivonlab.com · 投稿看板</a>
+      <a class="chip" href="https://jivonkiang.github.io/coding-plan-monitor/">coding-plan-monitor · 原版面板</a>
     </div>
-
-    <div class="card span8 detail reveal d6">
-      <div class="seal">协</div>
-      <div class="tag">Infrastructure · Two Machines</div>
-      <h3>两机协作</h3>
-      <div class="arch">
-        <div class="node">
-          <div class="role">HQ · 生产本部</div>
-          <div class="name">西安 · xian</div>
-          <div class="duty">数据 · 代码 · 算力 · 知识库 vault · 稿件唯一修订权</div>
-        </div>
-        <div class="node">
-          <div class="role">Terminal · 终验终端</div>
-          <div class="name">雷神 · razer</div>
-          <div class="duty">投稿材料校验 · 人工核对 · 投稿操作</div>
-        </div>
-      </div>
-      <div class="sec-links">
-        <span class="sec-link wechat">秘书 → 微信交付（仅此通道）</span>
-        <span class="sec-link">阿里云中继 · 远程桌面</span>
-        <span class="sec-link">Tailscale 组网</span>
-      </div>
-    </div>
-
-
-    <div class="card span12 entry-card reveal d6">
-      <div class="seal">档</div>
-      <div class="tag">Subpages · 站点入口全集</div>
-      <h3>学者档案与各面板入口</h3>
-      <div class="entries-title">SITE MAP · 全部入口</div>
-      <div class="chips entry-list" style="margin-top:14px">
-        <a class="chip" href="scholar.html" data-ico="档" style="color:var(--accent)"><span class="nm">Fan Jiang 学术档案</span><span class="sub">ORCID · PubMed · Scopus · WOS</span></a>
-        <a class="chip" href="dashboard.html#/dashboard" data-ico="学" style="color:var(--accent)"><span class="nm">学术面板</span><span class="sub">公开</span></a>
-        <a class="chip" href="rules.html" data-ico="规" style="color:var(--accent)"><span class="nm">实验室制度</span><span class="sub">公开</span></a>
-        <a class="chip" href="https://board.jivonlab.com/" data-ico="投" style="color:var(--accent)"><span class="nm">投稿面板</span><span class="sub">需验证码</span></a>
-        <a class="chip" href="https://monitor.jivonlab.com" data-ico="财" style="color:var(--accent)"><span class="nm">经费面板</span></a>
-        <a class="chip" href="https://board.jivonlab.com/keyan" data-ico="研" style="color:var(--accent)"><span class="nm">氪研看板</span><span class="sub">需验证码</span></a>
-        <a class="chip" href="https://board.jivonlab.com/kb" data-ico="识" style="color:var(--accent)"><span class="nm">知识库</span><span class="sub">需验证码</span></a>
-        <a class="chip" href="https://invest.jivonlab.com" data-ico="资" style="color:var(--accent)"><span class="nm">投资面板</span><span class="sub">持仓 · 信号 · 回测</span></a>
-      </div>
-    </div>
-
-    <div class="card span12 detail reveal d6">
-      <div class="seal">构</div>
-      <div class="tag">Architecture · 令行通道与记忆分层</div>
-      <h3>架构总览</h3>
-      <svg class="arch-svg" viewBox="0 0 680 560" role="img" xmlns="http://www.w3.org/2000/svg">
-        <title>实验室架构总览</title>
-        <defs>
-          <marker id="arrw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M2 1L8 5L2 9" fill="none" stroke="#888780" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </marker>
-        </defs>
-        <g font-family="Georgia,'Noto Serif SC',serif">
-          <text x="40" y="34" font-size="14" fill="#444441">① 收令入口（多头）</text>
-          <g><rect x="40" y="48" width="130" height="44" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/><text x="105" y="70" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#0C447C">163 邮箱 [指令]</text></g>
-          <g><rect x="190" y="48" width="130" height="44" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/><text x="255" y="70" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#0C447C">对话直令</text></g>
-          <g><rect x="340" y="48" width="130" height="44" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/><text x="405" y="70" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#0C447C">企业微信转链</text></g>
-          <g><rect x="490" y="48" width="150" height="44" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/><text x="565" y="70" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#0C447C">晨间派单 07:00</text></g>
-          <path d="M105 92 L105 118 M255 92 L255 118 M405 92 L405 118 M565 92 L565 118" fill="none" stroke="#888780" stroke-width="1.5" marker-end="url(#arrw)"/>
-          <text x="40" y="140" font-size="14" fill="#444441">② 中枢层（单口收令）</text>
-          <g><rect x="40" y="152" width="600" height="56" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/><text x="340" y="174" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#3C3489">hub_bus 中枢：intake → dispatch → claim → close（INT / WO 编号）</text><text x="340" y="194" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#534AB7">task_orders 台账 · 五路 G 旗巡查 · 会话注册表</text></g>
-          <path d="M340 208 L340 236" fill="none" stroke="#888780" stroke-width="1.5" marker-end="url(#arrw)"/>
-          <text x="40" y="258" font-size="14" fill="#444441">③ 执行层（七部门）</text>
-          <g><rect x="40" y="270" width="140" height="56" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/><text x="110" y="292" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#085041">制度与审计部</text><text x="110" y="310" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#0F6E56">投稿·清污·闸门</text></g>
-          <g><rect x="200" y="270" width="140" height="56" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/><text x="270" y="292" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#085041">基础设施安全</text><text x="270" y="310" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#0F6E56">计划任务·两机</text></g>
-          <g><rect x="360" y="270" width="140" height="56" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/><text x="430" y="292" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#085041">科研执行部</text><text x="430" y="310" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#0F6E56">项目会话·绘图</text></g>
-          <g><rect x="520" y="270" width="120" height="56" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/><text x="580" y="292" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#085041">其余部门</text><text x="580" y="310" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#0F6E56">按 WO 派单</text></g>
-          <path d="M340 326 L340 354" fill="none" stroke="#888780" stroke-width="1.5" marker-end="url(#arrw)"/>
-          <text x="40" y="376" font-size="14" fill="#444441">④ 记忆与产出层（写前三分流）</text>
-          <g><rect x="40" y="388" width="180" height="56" rx="8" fill="#FAEEDA" stroke="#BA7517" stroke-width="0.5"/><text x="130" y="410" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#633806">项目正典 MEMORY</text><text x="130" y="428" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#BA7517">每会话注入</text></g>
-          <g><rect x="240" y="388" width="180" height="56" rx="8" fill="#EAF3DE" stroke="#3B6D11" stroke-width="0.5"/><text x="330" y="410" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#27500A">L2 通用方法卡池</text><text x="330" y="428" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#3B6D11">kb 检索 1 跳</text></g>
-          <g><rect x="440" y="388" width="200" height="56" rx="8" fill="#FAEEDA" stroke="#BA7517" stroke-width="0.5"/><text x="540" y="410" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#633806">outputs / 站点 / 面板</text><text x="540" y="428" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#BA7517">交付与可视</text></g>
-          <path d="M340 444 L340 472" fill="none" stroke="#888780" stroke-width="1.5" marker-end="url(#arrw)"/>
-          <text x="40" y="494" font-size="14" fill="#444441">⑤ 通知出口（唯一）</text>
-          <g><rect x="40" y="504" width="285" height="40" rx="8" fill="#F1EFE8" stroke="#888780" stroke-width="0.5"/><text x="182" y="524" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="#444441">脚本告警 wb_notify 队列</text></g>
-          <g><rect x="345" y="504" width="295" height="40" rx="8" fill="#F1EFE8" stroke="#888780" stroke-width="0.5"/><text x="492" y="524" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="#444441">163 白名单：投稿三件套·日报·[拍板]</text></g>
-        </g>
-      </svg>
-      <div class="layers">
-        <div class="layer">
-          <div class="role">L1 · 收令入口</div>
-          <div class="name">主任 → 实验室</div>
-          <div class="chips">
-            <span class="chip">163 邮箱 [指令]</span>
-            <span class="chip">对话直令</span>
-            <span class="chip">企业微信转链</span>
-            <span class="chip">晨间派单 07:00</span>
-          </div>
-        </div>
-        <div class="l-arrow">↓ 单口收令</div>
-        <div class="layer">
-          <div class="role">L2 · 中枢层</div>
-          <div class="name">hub_bus：intake → dispatch → claim → close</div>
-          <div class="duty">INT / WO 编号 · task_orders 台账 · 五路 G 旗巡查 · 会话注册表</div>
-        </div>
-        <div class="l-arrow">↓ 持单开工</div>
-        <div class="layer">
-          <div class="role">L3 · 执行层（七部门）</div>
-          <div class="name">D1–D7 按 WO 派单施工</div>
-          <div class="chips">
-            <span class="chip">D1 制度与审计</span>
-            <span class="chip">D2 基础设施与安全</span>
-            <span class="chip">D3 科研执行</span>
-            <span class="chip">D4–D7 按需</span>
-          </div>
-        </div>
-        <div class="l-arrow">↓ 产出与沉淀</div>
-        <div class="layer">
-          <div class="role">L4 · 记忆与产出层</div>
-          <div class="name">三分类记忆闸（写前分流）</div>
-          <div class="chips">
-            <span class="chip">项目正典 → MEMORY.md</span>
-            <span class="chip">通用方法 → L2 卡池</span>
-            <span class="chip">一次性事件 → 当日日志</span>
-            <span class="chip risk">污染 → 事后清污工单</span>
-          </div>
-        </div>
-        <div class="l-arrow">↓ 告警与交付回流</div>
-        <div class="layer">
-          <div class="role">L5 · 通知出口（唯一）</div>
-          <div class="name">wb_notify 队列 + 163 邮箱白名单</div>
-          <div class="chips">
-            <span class="chip">脚本告警 wb_notify</span>
-            <span class="chip">投稿三件套 / 制度日报 / [拍板]请示 → 163</span>
-            <span class="chip risk">禁 lark · feishu · 微信输出</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="card span12 detail reveal d6">
-      <div class="seal">规</div>
-      <div class="tag">Automation × Rules · 机器怎么跑，规矩怎么立</div>
-      <h3>自动化与规章制度</h3>
-      <div class="auto-grid">
-        <div class="auto-col">
-          <div class="role">自动巡防（每日常驻）</div>
-          <ul class="rule-list">
-            <li>07:00 晨间派单 → 07:30 邮箱晨报 → 08:15 巡查</li>
-            <li>04:00–04:52 凌晨跑批档：任务审计·分拣·转正·烧包</li>
-            <li>每 3 分钟 Magpie 供应哨兵；每小时卡池索引刷新</li>
-            <li>告警落 wb_notify 队列，播报三查清空</li>
-          </ul>
-        </div>
-        <div class="auto-col">
-          <div class="role">制度闸（机器强制）</div>
-          <ul class="rule-list">
-            <li>中枢单口收令：新任务先 intake 回 INT 即停</li>
-            <li>投稿强门槛：主任原话「同意投」才 Submit</li>
-            <li>记忆分类闸 SYS-172：正典/通用/流水写前分流</li>
-            <li>改规则只走提案箱 RP，禁直改条文</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-  </main>
+  </div>
 
   <footer class="reveal d6">
-    <span>jivonlab.com · Cloudflare + GitHub Pages</span>
-    <span>Est. 2026</span>
+    <span>jivonlab.com · Fan Jiang</span>
+    <span>Cloudflare + GitHub Pages</span>
   </footer>
 
 </div>
-
-<nav class="dock" aria-label="快捷入口">
-  <a href="https://monitor.jivonlab.com"><i class="ico">财</i>财务</a>
-  <a href="https://board.jivonlab.com/"><i class="ico">投</i>投稿</a>
-  <a href="dashboard.html#/dashboard"><i class="ico">学</i>学术</a>
-  <a href="https://invest.jivonlab.com"><i class="ico">资</i>投资</a>
-  <a href="scholar.html"><i class="ico">档</i>档案</a>
-  <a href="rules.html"><i class="ico">规</i>制度</a>
-</nav>
-<script>
-function tick(){
-  var n=new Date();
-  var p=function(x){return (x<10?'0':'')+x};
-  document.getElementById('clock').textContent=
-    n.getFullYear()+'-'+p(n.getMonth()+1)+'-'+p(n.getDate())+' '+
-    p(n.getHours())+':'+p(n.getMinutes())+':'+p(n.getSeconds());
-}
-tick();setInterval(tick,1000);
-(function(){
-  var d=document.getElementById('mdate');
-  if(d){var n=new Date();var p=function(x){return (x<10?'0':'')+x};
-  d.textContent=n.getFullYear()+'/'+p(n.getMonth()+1)+'/'+p(n.getDate());}
-})();
-</script>
 </body>
 </html>

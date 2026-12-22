@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7F5EF">
+<title>投稿面板 · Jivon Lab</title>
+<style>
+:root{
+  --paper:#F7F5EF; --ink:#191B1E; --ink-2:#454A51; --muted:#84898F;
+  --line:#E4DFD3; --line-2:#CCC6B8;
+  --accent:#0E5A50; --accent-bg:#E4EEEA;
+  --serif:"Iowan Old Style","Palatino Linotype","Songti SC","Noto Serif SC",Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:ui-monospace,"SF Mono","Cascadia Code",Consolas,"JetBrains Mono",Menlo,monospace;
+  --card:#FFFFFF; --card2:#F1EFE8; --track:#E9E5DA;
+  --amber:#B45309; --red:#B91C1C;
+}
+@media (prefers-color-scheme:dark){
+:root{--paper:#0B0D0E;--ink:#EAEAE6;--ink-2:#B4B8BC;--muted:#7E848B;--line:#22272B;--line-2:#383E44;
+  --accent:#6FC7B9;--accent-bg:rgba(111,199,185,.12);--card:#14171B;--card2:#1B1F24;--track:#1D2126;--amber:#f2b544;--red:#ff8a8a;}
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);background-image:radial-gradient(760px 380px at 18% -8%,rgba(14,90,80,.06),transparent 62%);
+  color:var(--ink);font-family:var(--sans);font-size:14px;padding:0 16px 56px}
+main{max-width:920px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:10px;padding:14px 0 12px;
+  background:linear-gradient(180deg,var(--paper) 72%,transparent);max-width:920px;margin:0 auto}
+.brand{font-family:var(--serif);font-size:14.5px}
+.brand b{color:var(--accent)}
+.back{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-left:auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card h2{font-family:var(--serif);font-weight:400;font-size:17px;margin-bottom:6px}
+.card .sub{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.hd{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px}
+
+/* 六步管线 */
+.pipe{display:grid;grid-template-columns:repeat(6,1fr);gap:0;position:relative}
+.step{position:relative;padding:14px 10px 4px;border-top:2px solid var(--line)}
+.step::before{content:"";position:absolute;top:-5px;left:0;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.step .n{font-family:var(--mono);font-size:10.5px;color:var(--accent);letter-spacing:.14em}
+.step .t{font-family:var(--serif);font-size:15px;margin-top:6px}
+.step .e{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.5}
+.step .g{margin-top:8px;font-family:var(--mono);font-size:10px;color:var(--amber);letter-spacing:.04em}
+
+/* 闸门列表 */
+.gates{display:flex;flex-direction:column;gap:8px}
+.gate{display:flex;align-items:baseline;gap:10px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card2)}
+.gate .id{font-family:var(--mono);font-size:10.5px;color:var(--accent);flex:0 0 74px}
+.gate .d{font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{font-family:var(--mono);font-size:11.5px;color:var(--ink-2);border:1px solid var(--line);border-radius:999px;padding:6px 14px;text-decoration:none;transition:border-color .2s,color .2s}
+a.chip:hover{border-color:var(--accent);color:var(--accent)}
+p.desc{font-size:13px;color:var(--ink-2);line-height:1.75}
+footer{max-width:920px;margin:18px auto 0;border-top:1px solid var(--line);padding-top:16px;display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);font-family:var(--mono)}
+@media (max-width:760px){.pipe{grid-template-columns:repeat(3,1fr);gap:12px}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand">JIVON<b>LAB</b> · 投稿面板</div>
+  <a class="back" href="index.html">← 返回首页</a>
+</div>
+<main>
+
+  <div class="card">
+    <div class="hd"><h2>投递链路 · 六步</h2><span class="sub">SUBMISSION PIPELINE</span></div>
+    <p class="desc" style="margin-bottom:14px">每一篇稿件都走同一条流水线：闸门机器强制，状态事件当场落账，在投窗口由计划任务自动跟踪。</p>
+    <div class="pipe">
+      <div class="step"><div class="n">01</div><div class="t">选题选刊</div><div class="e">期刊三数核查 + 选刊闸 SUB-207</div><div class="g">journal_select_guard</div></div>
+      <div class="step"><div class="n">02</div><div class="t">稿件定稿</div><div class="e">对标最相似文献修订 · SUB-212</div><div class="g">journal_benchmark_gate</div></div>
+      <div class="step"><div class="n">03</div><div class="t">三闸校验</div><div class="e">格式冻结 G51 + 引用十断言 + 参考文献三同</div><div class="g">format·citation·ref</div></div>
+      <div class="step"><div class="n">04</div><div class="t">模拟审稿</div><div class="e">≥3 轮 nature-skills 审稿（G74）</div><div class="g">presubmit_reviewer_gate</div></div>
+      <div class="step"><div class="n">05</div><div class="t">投递</div><div class="e">终键闸 SUB-205：主任「同意投」才 Submit</div><div class="g">em_submit_guard</div></div>
+      <div class="step"><div class="n">06</div><div class="t">在审追踪</div><div class="e">状态事件落账 + Livecheck 自动跟踪</div><div class="g">XiAn-·-Livecheck</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="hd"><h2>投稿闸群（机器强制）</h2><span class="sub">GATES · 未过即 STOP</span></div>
+    <div class="gates">
+      <div class="gate"><span class="id">SUB-205</span><span class="d">投稿终键闸 — 无主任书面「同意投」不得点 Submit；代点须台账＋闸PASS＋直呈＋四问卡。</span></div>
+      <div class="gate"><span class="id">SUB-155</span><span class="d">一稿多投风险闸 — 错集团/错系统、≥24h 冷却、三层声明；豁免须留 --skip-reason。</span></div>
+      <div class="gate"><span class="id">SUB-272</span><span class="d">引用格式十断言 — docx/成包/送审前 machine-check，含图级首现序。</span></div>
+      <div class="gate"><span class="id">P29</span><span class="d">参考文献三同 — title/DOI/PMID 三者一致，篇数下限 ≥30。</span></div>
+      <div class="gate"><span class="id">G51</span><span class="d">格式冻结 — 期刊体例对齐后 --strict 冻结，改动即触发重检。</span></div>
+      <div class="gate"><span class="id">G73/G74</span><span class="d">评审面产前闸 + 模拟审稿 v2 — 自评八问、统计断言、可得性、伦理。</span></div>
+      <div class="gate"><span class="id">SUB-361/362</span><span class="d">登录信与登录态闸 — cookie 属性化持久化 + attempt_gate 上限 + 等待窗口。</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="hd"><h2>看板与状态</h2><span class="sub">BOARD · LIVE</span></div>
+    <p class="desc" style="margin-bottom:14px">在投稿件、期刊状态与事件的实时看板（验证码进入）；学术面板为公开镜像。</p>
+    <div class="chips">
+      <a class="chip" href="https://board.jivonlab.com/">投稿看板 · board.jivonlab.com</a>
+      <a class="chip" href="dashboard.html#/dashboard">学术面板 · 公开</a>
+      <a class="chip" href="https://board.jivonlab.com/keyan">氪研看板</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="hd"><h2>期刊条款卡与 runbook</h2><span class="sub">JOURNAL RUNBOOKS</span></div>
+    <p class="desc">每本目标期刊一张条款卡：费用实证、投稿系统类型、审稿周期、体例要点；投稿闸群与 runbook 家在 00_brain/journal_runbooks/。选刊口径终身制：无分区/IF 要求，只求快见刊，零费用刊优先。</p>
+  </div>
+
+</main>
+<footer><span>jivonlab.com · submission</span><span>闸门未过即 STOP · 事件当场落账</span></footer>
+</body>
+</html>
